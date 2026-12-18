@@ -1,0 +1,759 @@
+[
+ {
+  "kind": "papers",
+  "id_prefix": "paper",
+  "label": "论文",
+  "unit": "篇",
+  "attrs": {
+   "journal": {
+    "label": "期刊",
+    "type": "text",
+    "show": "sub",
+    "order": 3,
+    "filter": "more",
+    "search": true,
+    "note": "按「包含」匹配,缩写(如 TEVC)匹配不上全称;匹配到 0 条时工具会给出库里相近的全称,请换成全称重查,别直接报 0。"
+   },
+   "date": {
+    "label": "年份",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "role": {
+    "label": "作者角色",
+    "type": "enum[]",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "first": "一作",
+     "corresponding": "通讯"
+    },
+    "missing_empty": false,
+    "note": "“一作/通讯”只统计数据中明确标注的;没标的论文既可能不是,也可能未知,不计入。"
+   },
+   "zone": {
+    "label": "中科院分区",
+    "type": "enum",
+    "show": "detail",
+    "filter": "main",
+    "values": {
+     "zone1": "1区",
+     "zone2": "2区",
+     "zone3": "3区",
+     "zone4": "4区",
+     "none": "无"
+    }
+   },
+   "type": {
+    "label": "类型",
+    "type": "enum",
+    "show": "detail",
+    "filter": "more",
+    "values": {
+     "journal": "期刊",
+     "conference": "会议",
+     "chapter": "章节",
+     "thesis": "学位论文",
+     "preprint": "预印本",
+     "editorial": "社论",
+     "unknown": "未分类"
+    }
+   },
+   "language": {
+    "label": "语言",
+    "type": "enum",
+    "show": "detail",
+    "filter": "more",
+    "values": {
+     "en": "英文",
+     "zh": "中文"
+    }
+   },
+   "citations": {
+    "label": "被引",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "authors": {
+    "label": "作者",
+    "type": "longtext",
+    "show": "detail",
+    "search": true
+   },
+   "abstract": {
+    "label": "摘要",
+    "type": "longtext",
+    "show": "detail"
+   },
+   "doi": {
+    "label": "DOI",
+    "type": "id",
+    "show": "detail",
+    "search": true
+   },
+   "fulltext": {
+    "label": "原文",
+    "type": "file",
+    "show": "file",
+    "order": 1,
+    "filter": "more"
+   },
+   "index_proof": {
+    "label": "检索证明",
+    "type": "file",
+    "show": "file",
+    "order": 2,
+    "filter": "more"
+   },
+   "firstpage": {
+    "label": "首页",
+    "type": "file",
+    "show": "detail",
+    "order": 3
+   },
+   "tpe_citing": {
+    "label": "施引论文数",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "tpe_reviewed": {
+    "label": "已评审施引数",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "tpe_expert": {
+    "label": "大佬施引数",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "tpe_positive": {
+    "label": "正面评价数",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "tpe_negative": {
+    "label": "负面评价数",
+    "type": "number",
+    "show": "detail"
+   },
+   "tpe_date": {
+    "label": "三方评价日期",
+    "type": "date",
+    "show": "detail"
+   },
+   "tpe_report": {
+    "label": "三方评价报告",
+    "type": "file",
+    "show": "file",
+    "order": 4,
+    "filter": "more"
+   },
+   "tpe_expert_positive": {
+    "label": "大佬正面评价数",
+    "type": "number",
+    "show": "detail",
+    "filter": "more",
+    "note": "作者是大佬的施引论文里,态度为正面的篇数;这是对外说“被大佬评价”时该用的数。"
+   }
+  },
+  "identity": [
+   "doi"
+  ]
+ },
+ {
+  "kind": "patents",
+  "id_prefix": "patent",
+  "label": "专利",
+  "unit": "项",
+  "attrs": {
+   "date": {
+    "label": "申请日",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "status": {
+    "label": "状态",
+    "type": "enum",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "granted": "已授权",
+     "pending": "申请中",
+     "unknown": "未标注"
+    },
+    "missing": [
+     "unknown"
+    ]
+   },
+   "my_rank": {
+    "label": "本人排名",
+    "type": "number",
+    "show": "sub",
+    "order": 3,
+    "fmt": "第{}发明人"
+   },
+   "application_no": {
+    "label": "申请号",
+    "type": "id",
+    "show": "sub",
+    "order": 4,
+    "search": true
+   },
+   "kind_type": {
+    "label": "类型",
+    "type": "enum",
+    "show": "detail",
+    "filter": "more",
+    "values": {
+     "invention": "发明",
+     "utility": "实用新型",
+     "design": "外观设计"
+    }
+   },
+   "patent_no": {
+    "label": "专利号",
+    "type": "id",
+    "show": "detail",
+    "search": true
+   },
+   "publication_no": {
+    "label": "公开号",
+    "type": "ids",
+    "show": "detail",
+    "search": true
+   },
+   "grant_date": {
+    "label": "授权日",
+    "type": "date",
+    "show": "detail",
+    "filter": "more",
+    "missing_if": {
+     "attr": "status",
+     "in": [
+      "granted"
+     ]
+    },
+    "note": "授权日只有已授权的专利才有;申请中的不算缺失。"
+   },
+   "publication_date": {
+    "label": "公开日",
+    "type": "dates",
+    "show": "detail"
+   },
+   "inventors": {
+    "label": "发明人",
+    "type": "people",
+    "show": "detail",
+    "search": true
+   },
+   "applicant": {
+    "label": "申请人",
+    "type": "people",
+    "show": "detail",
+    "search": true
+   },
+   "abstract": {
+    "label": "摘要",
+    "type": "longtext",
+    "show": "detail"
+   },
+   "proof": {
+    "label": "证书/通知书",
+    "type": "file",
+    "show": "file",
+    "filter": "more"
+   },
+   "holder": {
+    "label": "权属",
+    "type": "enum",
+    "show": "sub",
+    "order": 5,
+    "filter": "main",
+    "values": {
+     "own": "本单位",
+     "external": "外单位",
+     "unknown": "未标注"
+    },
+    "missing": [
+     "unknown"
+    ]
+   }
+  },
+  "identity": [
+   "application_no"
+  ]
+ },
+ {
+  "kind": "projects",
+  "id_prefix": "project",
+  "label": "项目",
+  "unit": "项",
+  "attrs": {
+   "date": {
+    "label": "起始",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "group": {
+    "label": "身份",
+    "type": "enum",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "hosted": "主持",
+     "participated": "参与"
+    }
+   },
+   "level": {
+    "label": "级别",
+    "type": "enum",
+    "show": "sub",
+    "order": 3,
+    "filter": "main",
+    "values": {
+     "national": "国家级",
+     "provincial": "省部级",
+     "bureau": "厅局级",
+     "school": "校级",
+     "enterprise": "横向",
+     "other": "其他"
+    }
+   },
+   "status": {
+    "label": "状态",
+    "type": "enum",
+    "show": "sub",
+    "order": 4,
+    "filter": "more",
+    "values": {
+     "ongoing": "在研",
+     "concluded": "结题"
+    },
+    "missing_empty": true
+   },
+   "period": {
+    "label": "期限",
+    "type": "text",
+    "show": "detail"
+   },
+   "amount": {
+    "label": "经费(万元)",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "source": {
+    "label": "来源",
+    "type": "text",
+    "show": "detail",
+    "search": true
+   },
+   "project_no": {
+    "label": "批准号",
+    "type": "id",
+    "show": "detail",
+    "search": true
+   },
+   "issuing_unit": {
+    "label": "下达单位",
+    "type": "text",
+    "show": "detail",
+    "search": true
+   },
+   "role": {
+    "label": "本人角色",
+    "type": "text",
+    "show": "detail"
+   },
+   "proof": {
+    "label": "证明",
+    "type": "file",
+    "show": "file",
+    "filter": "more"
+   }
+  },
+  "identity": [
+   "project_no"
+  ]
+ },
+ {
+  "kind": "awards",
+  "id_prefix": "award",
+  "label": "奖项",
+  "unit": "项",
+  "attrs": {
+   "date": {
+    "label": "年份",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "level": {
+    "label": "级别",
+    "type": "enum",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "international": "国际",
+     "national": "国家级",
+     "provincial": "省部级",
+     "bureau": "厅局级",
+     "society": "学会",
+     "school": "校级",
+     "other": "其他",
+     "unset": "未分级"
+    },
+    "missing": [
+     "unset"
+    ]
+   },
+   "grade": {
+    "label": "等级",
+    "type": "enum",
+    "show": "sub",
+    "order": 3,
+    "filter": "main",
+    "values": {
+     "special": "特等奖",
+     "first": "一等奖",
+     "second": "二等奖",
+     "third": "三等奖",
+     "gold": "金奖",
+     "silver": "银奖",
+     "bronze": "铜奖",
+     "excellent": "优秀奖"
+    },
+    "missing_empty": false,
+    "note": "没有等级的奖项(如奖学金)不计入等级筛选。"
+   },
+   "group": {
+    "label": "类型",
+    "type": "enum",
+    "show": "sub",
+    "order": 4,
+    "filter": "more",
+    "values": {
+     "teacher": "本人获奖",
+     "student": "指导学生"
+    }
+   },
+   "organization": {
+    "label": "颁发单位",
+    "type": "text",
+    "show": "detail",
+    "search": true
+   },
+   "winner": {
+    "label": "获奖人",
+    "type": "text",
+    "show": "detail",
+    "filter": "more",
+    "search": true,
+    "note": "按「包含」匹配,缩写(如 TEVC)匹配不上全称;匹配到 0 条时工具会给出库里相近的全称,请换成全称重查,别直接报 0。"
+   },
+   "rank": {
+    "label": "排名",
+    "type": "number",
+    "show": "detail"
+   },
+   "certificate_no": {
+    "label": "证书号",
+    "type": "id",
+    "show": "detail",
+    "search": true
+   },
+   "advisor": {
+    "label": "指导教师",
+    "type": "text",
+    "show": "detail",
+    "search": true
+   },
+   "proof": {
+    "label": "证书",
+    "type": "file",
+    "show": "file",
+    "filter": "main"
+   }
+  },
+  "identity": [
+   "certificate_no"
+  ]
+ },
+ {
+  "kind": "talks",
+  "id_prefix": "talk",
+  "label": "学术报告",
+  "unit": "场",
+  "attrs": {
+   "date": {
+    "label": "日期",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "role": {
+    "label": "类型",
+    "type": "enum",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "keynote": "特邀报告",
+     "invited": "邀请报告",
+     "contributed": "会议报告"
+    }
+   },
+   "venue": {
+    "label": "会议/场合",
+    "type": "text",
+    "show": "sub",
+    "order": 3,
+    "search": true
+   },
+   "proof": {
+    "label": "证明",
+    "type": "file",
+    "show": "file",
+    "order": 1,
+    "filter": "more"
+   }
+  }
+ },
+ {
+  "kind": "honors",
+  "id_prefix": "honor",
+  "label": "荣誉榜单",
+  "unit": "项",
+  "attrs": {
+   "date": {
+    "label": "年份",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "issuer": {
+    "label": "发布方",
+    "type": "text",
+    "show": "sub",
+    "order": 2,
+    "search": true
+   },
+   "global_rank": {
+    "label": "全球排名",
+    "type": "number",
+    "show": "sub",
+    "order": 3,
+    "fmt": "全球第{}名"
+   },
+   "field": {
+    "label": "领域",
+    "type": "text",
+    "show": "detail",
+    "search": true
+   },
+   "subfield": {
+    "label": "细分领域",
+    "type": "text",
+    "show": "detail",
+    "search": true
+   },
+   "subfield_rank": {
+    "label": "细分排名",
+    "type": "number",
+    "show": "detail"
+   },
+   "h_index": {
+    "label": "H 指数",
+    "type": "number",
+    "show": "detail",
+    "filter": "more"
+   },
+   "proof": {
+    "label": "证明",
+    "type": "file",
+    "show": "file",
+    "order": 1,
+    "filter": "more"
+   },
+   "note": {
+    "label": "备注",
+    "type": "longtext",
+    "show": "detail"
+   }
+  }
+ },
+ {
+  "kind": "conferences",
+  "id_prefix": "conf",
+  "label": "会议",
+  "unit": "次",
+  "attrs": {
+   "date": {
+    "label": "年份",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "role": {
+    "label": "角色",
+    "type": "enum",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "attended": "参加",
+     "presenter": "报告人",
+     "participant": "参与者",
+     "chair": "主席/组委"
+    }
+   },
+   "location": {
+    "label": "地点",
+    "type": "text",
+    "show": "sub",
+    "order": 3,
+    "search": true
+   },
+   "proof": {
+    "label": "证明",
+    "type": "file",
+    "show": "file",
+    "order": 1,
+    "filter": "more"
+   },
+   "certificate_no": {
+    "label": "证书号",
+    "type": "id",
+    "show": "detail",
+    "search": true
+   }
+  }
+ },
+ {
+  "kind": "books",
+  "id_prefix": "book",
+  "label": "专著教材",
+  "unit": "部",
+  "attrs": {
+   "date": {
+    "label": "出版年",
+    "type": "date",
+    "show": "sub",
+    "order": 1,
+    "filter": "main"
+   },
+   "role": {
+    "label": "本人角色",
+    "type": "enum",
+    "show": "sub",
+    "order": 2,
+    "filter": "main",
+    "values": {
+     "chief": "主编",
+     "deputy": "副主编",
+     "contributor": "参编"
+    }
+   },
+   "book_type": {
+    "label": "类型",
+    "type": "text",
+    "show": "sub",
+    "order": 3,
+    "search": true
+   },
+   "publisher": {
+    "label": "出版社",
+    "type": "text",
+    "show": "sub",
+    "order": 4,
+    "search": true
+   },
+   "edition": {
+    "label": "版次",
+    "type": "text",
+    "show": "detail"
+   },
+   "isbn": {
+    "label": "ISBN",
+    "type": "id",
+    "show": "detail",
+    "search": true
+   },
+   "chapters": {
+    "label": "本人负责章节",
+    "type": "text",
+    "show": "detail"
+   },
+   "editors_chief": {
+    "label": "主编",
+    "type": "people",
+    "show": "detail",
+    "search": true
+   },
+   "editors_deputy": {
+    "label": "副主编",
+    "type": "people",
+    "show": "detail",
+    "search": true
+   },
+   "contributors": {
+    "label": "参编",
+    "type": "people",
+    "show": "detail",
+    "search": true
+   },
+   "final_editors": {
+    "label": "统稿定稿",
+    "type": "people",
+    "show": "detail",
+    "search": true
+   },
+   "product_no": {
+    "label": "产品编号",
+    "type": "text",
+    "show": "detail"
+   },
+   "price": {
+    "label": "定价(元)",
+    "type": "number",
+    "show": "detail"
+   },
+   "word_count": {
+    "label": "字数(千字)",
+    "type": "number",
+    "show": "detail"
+   },
+   "summary": {
+    "label": "简介",
+    "type": "longtext",
+    "show": "detail"
+   },
+   "proof": {
+    "label": "证明",
+    "type": "file",
+    "show": "file",
+    "order": 1,
+    "filter": "more"
+   }
+  }
+ }
+]
